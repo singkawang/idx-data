@@ -1,0 +1,14 @@
+{
+  "BBRI": {
+    "status": "BIG ACCUM",
+    "topBuyers": ["ZP", "AK", "BK"],
+    "topSellers": ["YP", "PD"],
+    "bidOfferRatio": 1.65
+  },
+  "BBCA": {
+    "status": "ACCUM",
+    "topBuyers": ["AK", "YU"],
+    "topSellers": ["CC", "YP"],
+    "bidOfferRatio": 1.25
+  }
+}
