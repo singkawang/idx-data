@@ -1,14 +1,29 @@
 {
-  "BBRI": {
-    "status": "BIG ACCUM",
-    "topBuyers": ["ZP", "AK", "BK"],
-    "topSellers": ["YP", "PD"],
-    "bidOfferRatio": 1.65
-  },
-  "BBCA": {
-    "status": "ACCUM",
-    "topBuyers": ["AK", "YU"],
-    "topSellers": ["CC", "YP"],
-    "bidOfferRatio": 1.25
+  "updated_at": "2026-12-12 17:15 WIB",
+  "tickers": {
+    "BBRI": {
+      "brokerScore": 84,
+      "brokerAction": "BIG ACCUMULATION",
+      "topBuyers": "ZP, AK, BK",
+      "topSellers": "YP, PD, CC",
+      "netForeign": "+185.4 M",
+      "smartMoneyDelta": 0.24,
+      "kseiDrift": "+1.15% (Institusi Asing)",
+      "negoCrossing": false,
+      "auditAlert": "",
+      "note": "Akumulasi konsisten 3 hari berturut-turut di atas VWAP"
+    },
+    "CONTOH": {
+      "brokerScore": 28,
+      "brokerAction": "DISTRIBUSI",
+      "topBuyers": "YP, XC",
+      "topSellers": "MG, BK",
+      "netForeign": "-42.1 M",
+      "smartMoneyDelta": -0.31,
+      "kseiDrift": "-0.80%",
+      "negoCrossing": false,
+      "auditAlert": "Waspada Private Placement / Dilusi",
+      "veto": "Distribusi Broker & Risiko Dilusi"
+    }
   }
 }
