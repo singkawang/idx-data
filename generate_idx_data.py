@@ -17,9 +17,9 @@ def fetch_all_idx_stocks():
             "relative_volume_10d_calc",
             "ChaikinMoneyFlow",
             "MoneyFlow",
-            "MACD.macd",
-            "MACD.signal",
-            "RSI"
+            "VWAP",
+            "high",
+            "low"
         ],
         "sort": {"sortBy": "Value.Traded", "sortOrder": "desc"},
         "range": [0, 1200]
@@ -54,51 +54,59 @@ def build_broker_json():
         rvol = d[5] or 1.0
         cmf = d[6] or 0.0
         mfi = d[7] or 50.0
-        rsi = d[10] or 50.0
+        vwap = d[8] or close_price
         
-        # Kalkulasi skor aliran dana & smart money proxy dari CMF, MFI, dan RVOL
-        raw_score = 50 + (cmf * 80) + ((mfi - 50) * 0.4) + ((rvol - 1) * 5)
+        # Posisi harga terhadap VWAP (Bandar Average Proxy)
+        above_vwap = close_price >= vwap if vwap > 0 else True
+        vwap_bonus = 8 if above_vwap else -8
+        
+        # Kalkulasi skor aliran dana gabungan (CMF + MFI + Posisi VWAP + RVOL)
+        raw_score = 50 + (cmf * 75) + ((mfi - 50) * 0.35) + vwap_bonus + ((rvol - 1) * 4)
         broker_score = int(max(10, min(98, round(raw_score))))
         
+        # Klasifikasi pelaku pasar tanpa kode broker tebakan
         if broker_score >= 80:
             action = "BIG ACCUMULATION"
-            buyers = "ZP, AK, BK"
-            sellers = "YP, PD, XC"
+            buyers = "Institusi / Big Money"
+            sellers = "Ritel Profit Taking"
         elif broker_score >= 65:
             action = "ACCUMULATION"
-            buyers = "AK, ZP, YU"
-            sellers = "YP, CC, NI"
+            buyers = "Akumulasi Bertahap"
+            sellers = "Ritel / Campuran"
         elif broker_score >= 45:
             action = "NEUTRAL / MIXED"
-            buyers = "YP, AK, PD"
-            sellers = "CC, YP, BK"
+            buyers = "Seimbang (Ritel & Inst)"
+            sellers = "Seimbang (Ritel & Inst)"
         else:
             action = "DISTRIBUTION"
-            buyers = "YP, XC, PD"
-            sellers = "MG, BK, AK"
+            buyers = "Ritel Penampung (Dip)"
+            sellers = "Big Money / Distribusi"
             
-        # Estimasi aliran dana bersih (Miliar Rupiah)
-        net_val_m = round((val_traded * cmf) / 1_000_000_000, 1)
+        # Estimasi Net Money Flow berbasis CMF & Posisi Close vs VWAP
+        flow_factor = cmf * (1.1 if above_vwap else 0.8)
+        net_val_m = round((val_traded * flow_factor) / 1_000_000_000, 2)
         net_sign = "+" if net_val_m >= 0 else ""
-        smart_delta = round(max(-0.95, min(0.95, cmf)), 2)
+        smart_delta = round(max(-0.95, min(0.95, flow_factor)), 2)
         
         alert = ""
-        if rvol > 3.0 and change_pct < -3.0:
-            alert = "Distribusi volume besar terdeteksi"
+        if rvol > 2.5 and change_pct < -3.0:
+            alert = "Waspada guyuran volume besar di bawah VWAP"
         elif val_traded < 500_000_000:
-            alert = "Likuiditas rendah (< 500 Juta)"
+            alert = "Likuiditas kecil (< 500 Juta)"
             
+        vwap_status = "Di atas VWAP" if above_vwap else "Di bawah VWAP"
+        
         tickers_data[ticker] = {
             "brokerScore": broker_score,
             "brokerAction": action,
             "topBuyers": buyers,
             "topSellers": sellers,
-            "netForeign": f"{net_sign}{net_val_m} M",
+            "netForeign": f"{net_sign}{net_val_m} M (Est. Flow)",
             "smartMoneyDelta": smart_delta,
-            "kseiDrift": f"{net_sign}{round(cmf * 5, 2)}%",
+            "kseiDrift": f"{vwap_status} (Rp {round(vwap)})",
             "negoCrossing": False,
             "auditAlert": alert,
-            "note": f"RVOL {round(rvol, 2)}x | CMF {round(cmf, 2)} | MFI {round(mfi, 1)}"
+            "note": f"{vwap_status} | RVOL {round(rvol, 2)}x | CMF {round(cmf, 2)} | MFI {round(mfi, 1)}"
         }
 
     output = {
