@@ -1,0 +1,31 @@
+name: Update Data Seluruh Saham IDX
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 10 * * 1-5' # Otomatis jalan setiap Senin-Jumat jam 17:30 WIB
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate broker_summary.json untuk semua saham IDX
+        run: python generate_idx_data.py
+
+      - name: Commit dan Push ke GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add broker_summary.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update otomatis seluruh saham IDX" && git push)
