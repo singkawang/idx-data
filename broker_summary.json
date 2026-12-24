@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24 00:29 WIB",
-  "total_tickers": 888,
+  "updated_at": "2026-12-25 00:24 WIB",
+  "total_tickers": 887,
   "tickers": {
     "BBCA": {
       "brokerScore": 43,
@@ -1081,18 +1081,6 @@
       "negoCrossing": false,
       "auditAlert": "Waspada guyuran volume besar di bawah VWAP",
       "note": "Di bawah VWAP | RVOL 3.3x | CMF -0.52 | MFI 66.8"
-    },
-    "VOKS": {
-      "brokerScore": 97,
-      "brokerAction": "BIG ACCUMULATION",
-      "topBuyers": "Institusi / Big Money",
-      "topSellers": "Ritel Profit Taking",
-      "netForeign": "+2.48 M (Est. Flow)",
-      "smartMoneyDelta": 0.32,
-      "kseiDrift": "Di atas VWAP (Rp 658)",
-      "negoCrossing": false,
-      "auditAlert": "",
-      "note": "Di atas VWAP | RVOL 1.68x | CMF 0.29 | MFI 91.1"
     },
     "MAPI": {
       "brokerScore": 10,
