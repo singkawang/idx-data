@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25 00:24 WIB",
-  "total_tickers": 887,
+  "updated_at": "2026-12-26 00:19 WIB",
+  "total_tickers": 885,
   "tickers": {
     "BBCA": {
       "brokerScore": 43,
@@ -637,18 +637,6 @@
       "negoCrossing": false,
       "auditAlert": "",
       "note": "Di atas VWAP | RVOL 1.79x | CMF 0.69 | MFI 96.5"
-    },
-    "WIDI": {
-      "brokerScore": 98,
-      "brokerAction": "BIG ACCUMULATION",
-      "topBuyers": "Institusi / Big Money",
-      "topSellers": "Ritel Profit Taking",
-      "netForeign": "+13.56 M (Est. Flow)",
-      "smartMoneyDelta": 0.81,
-      "kseiDrift": "Di atas VWAP (Rp 52)",
-      "negoCrossing": false,
-      "auditAlert": "",
-      "note": "Di atas VWAP | RVOL 25.07x | CMF 0.74 | MFI 99.7"
     },
     "INCO": {
       "brokerScore": 31,
@@ -10561,18 +10549,6 @@
       "negoCrossing": false,
       "auditAlert": "Likuiditas kecil (< 500 Juta)",
       "note": "Di atas VWAP | RVOL 0.16x | CMF 0.14 | MFI 24.3"
-    },
-    "XSSK": {
-      "brokerScore": 62,
-      "brokerAction": "NEUTRAL / MIXED",
-      "topBuyers": "Seimbang (Ritel & Inst)",
-      "topSellers": "Seimbang (Ritel & Inst)",
-      "netForeign": "+0.0 M (Est. Flow)",
-      "smartMoneyDelta": 0.08,
-      "kseiDrift": "Di atas VWAP (Rp 555)",
-      "negoCrossing": false,
-      "auditAlert": "Likuiditas kecil (< 500 Juta)",
-      "note": "Di atas VWAP | RVOL 0.01x | CMF 0.07 | MFI 57.1"
     },
     "XISB": {
       "brokerScore": 59,
